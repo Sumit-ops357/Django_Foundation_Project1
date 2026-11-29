@@ -139,7 +139,18 @@ MEDIA_URL = '/media/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "username": "YOUR_GMAIL_ADDRESS",
+            "password": "YOUR_NEW_APP_PASSWORD",
+            "use_tls": True,
+            "use_ssl": False,
+            "timeout": 30,
+        },
+    }
 }
+
+DEFAULT_FROM_EMAIL = "YOUR_GMAIL_ADDRESS"

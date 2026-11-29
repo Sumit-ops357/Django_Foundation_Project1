@@ -21,6 +21,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('students/', get_students, name='get_students'),
     path('see_marks/<student_id>/', see_marks, name="see_marks"),
+    path('send-email/', send_email, name="send_email")
 ]
 
 

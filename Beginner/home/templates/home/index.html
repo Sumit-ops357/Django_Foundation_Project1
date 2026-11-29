@@ -2,7 +2,13 @@
 
 {% block start %}
 
-    <h1>Welcome to the Index Page</h1>
+    <div class="container mt-10">
+        <h3>Send an email to the client</h3>
+
+        <a href="{% url 'send_email' %}" class="btn btn-primary">Send Email</a>
+    </div>
+
+    <h3>Welcome to the Index Page</h3>
 
     <a href="/about/">
         about
