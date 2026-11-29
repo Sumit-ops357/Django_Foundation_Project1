@@ -314,6 +314,34 @@ These queries were performed in the Django shell.
 >>>
 ```
 
+## Model Manager
+
+In enterprise companies, we do not want to delete user data permanently. Django's model manager allows us to hide data that should be considered deleted by setting `is_deleted=True`.
+
+Instead of repeatedly filtering with `Student.objects.filter(is_deleted=True)`, a custom model manager provides an efficient and consistent way to manage this behavior. The data remains in the database, while applications can show only records that have not been deleted.
+
+- **`objects`**: Returns the data after deletion, excluding records where `is_deleted=True`.
+- **`admin_objects`**: Returns the original data, including records that have been marked as deleted.
+
+There were 50 student records. Nine students were marked as deleted.
+
+```pycon
+>>> from vege.seed import *
+>>> from vege.models import *
+>>> Student.objects.all()[1:10]
+<QuerySet [<Student: Alexander Hatfield>, <Student: Angela Rodriguez>, <Student: Arthur Williams>, <Student: Ashley Marsh>, <Student: Benjamin Day>, <Student: Benjamin Silva>, <Student: Brittany Galvan>, <Student: Cheryl Mccann>, <Student: Christina Johnson>]>
+>>> for s in Student.objects.all()[1:10]:
+...     s.is_deleted=True
+...     s.save()
+...
+>>> students = Student.objects.all()
+>>> students.count()
+41
+>>> students = Student.admin_objects.all()
+>>> students.count()
+50
+```
+
 ## Project Structure
 
 ```text
